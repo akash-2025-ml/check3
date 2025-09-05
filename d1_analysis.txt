@@ -1,0 +1,103 @@
+D1 EMAIL SIGNAL ANALYSIS
+========================
+
+CURRENT CLASSIFICATION: Malicious
+
+DETAILED SIGNAL ANALYSIS:
+
+1. HIGH-RISK BEHAVIORAL SCORES (>0.9):
+   - max_exfiltration_behavior_score: 0.9022579786 (CRITICAL - indicates data theft behavior)
+
+2. MALICIOUS INDICATORS:
+   ✗ sender_known_malicious: 0 (not known malicious)
+   ✗ any_file_hash_malicious: 0 (no malicious file hashes)
+   ✗ malicious_attachment_count: 0 (no malicious attachments)
+   ✗ domain_known_malicious: 0 (no known malicious domains)
+   ✗ final_url_known_malicious: 0 (no malicious URLs)
+
+3. HARMFUL REQUEST TYPES:
+   - request_type: "none" (no harmful request detected)
+
+4. AUTHENTICATION & SUSPICIOUS PATTERNS:
+   - spf_result: "softfail" (suspicious - sender not fully authorized)
+   - dkim_result: "policy" (failed due to domain policy)
+   - dmarc_result: "fail" (CRITICAL - both SPF and DKIM failed or misaligned)
+   - reverse_dns_valid: 1 (valid)
+   - TLS version: "TLS 1.3" (modern, secure)
+
+5. SENDER REPUTATION & SPOOFING:
+   - sender_domain_reputation_score: 0.6681090180 (moderate reputation)
+   - sender_spoof_detected: 0 (no spoofing detected)
+   - sender_temp_email_likelihood: 0.4760776663 (moderate likelihood of temp email)
+
+6. ATTACHMENT ANALYSIS:
+   - has_executable_attachment: 0 (none)
+   - unscannable_attachment_present: 0 (none)
+   - total_embedded_file_count: 4 (multiple embedded files)
+   - max_metadata_suspicious_score: 0.4887117878 (moderate suspicion)
+   - max_behavioral_sandbox_score: 3.116160790e-08 (negligible)
+   - max_amsi_suspicion_score: 0.0467203247 (low)
+
+7. URL/LINK ANALYSIS:
+   - url_count: 0 (no URLs)
+   - total_links_detected: 0 (no links)
+   - url_reputation_score: 0.0145270127 (very low reputation)
+
+8. CONTENT ANALYSIS:
+   - content_spam_score: 0.1132313273 (low spam score)
+   - urgency_keywords_present: 0 (none)
+   - html_text_ratio: 0.0 (all HTML, no text - suspicious)
+   - image_only_email: 0 (not image-only)
+
+9. OTHER NOTABLE SIGNALS:
+   - smtp_ip_reputation_score: 0.0118432395 (very low reputation)
+   - smtp_ip_geo: 0.0174383830 (low risk geo location)
+   - smtp_ip_asn: 5.38999094e-05 (low risk ASN)
+   - ssl_validity_status: "valid"
+   - total_components_detected_malicious: 0 (none)
+
+KEY FINDINGS:
+============
+
+1. STRONGEST MALICIOUS INDICATOR:
+   - max_exfiltration_behavior_score: 0.9022579786 (>0.9 threshold)
+   This indicates the email exhibits strong data exfiltration behavior patterns.
+
+2. AUTHENTICATION FAILURES:
+   - DMARC failed (both SPF and DKIM issues)
+   - SPF softfail (sender not fully authorized)
+   - DKIM policy failure
+   These authentication failures suggest potential spoofing or unauthorized sending.
+
+3. SUSPICIOUS CHARACTERISTICS:
+   - HTML-only content (html_text_ratio: 0.0)
+   - Very low SMTP IP reputation (0.0118)
+   - Moderate temporary email likelihood (0.476)
+   - 4 embedded files within attachments
+
+4. LACK OF TYPICAL MALICIOUS MARKERS:
+   - No known malicious domains, URLs, or senders
+   - No harmful request type
+   - No urgency keywords
+   - Low spam score
+   - No executable attachments
+
+CONCLUSION:
+===========
+
+The D1 record SHOULD REMAIN CLASSIFIED AS "MALICIOUS" based on:
+
+1. **Critical Signal**: max_exfiltration_behavior_score of 0.902 (>0.9) indicates high likelihood of data theft behavior
+2. **Authentication Failures**: Complete DMARC failure with SPF softfail and DKIM policy failure
+3. **Suspicious Pattern**: HTML-only content with very low SMTP reputation
+
+While the email lacks many typical malicious markers (known bad domains, harmful requests, malware), the combination of:
+- High exfiltration behavior score (primary indicator)
+- Failed authentication checks (supporting evidence)
+- Suspicious content structure (HTML-only)
+
+...aligns with the definition of "Malicious" emails that "try to cause harm by stealing information".
+
+The high exfiltration score suggests this email may be attempting to steal data through embedded tracking, hidden forms, or other data collection mechanisms within its HTML content and 4 embedded files.
+
+RECOMMENDATION: KEEP AS "MALICIOUS"
